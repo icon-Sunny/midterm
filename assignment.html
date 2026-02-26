@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="2" id="table">
+        <tr>
+        <th>title</th>
+        <th onclick="sort()"><span></span>id</th>
+        <th  onclick="sort()"><span></span>ratings</th>
+        <th>preparationTime</th>
+        <tr>
+        </table>
+        <button id="prev">previous</button>
+        <button id="next">next</button>
+    <script>
+        let total=0;
+        
+        fetch("https://dummyjson.com/recipes",{
+            method:"GET"
+        }).then((res)=>{
+            res.json().then((data)=>{
+                console.log(data);
+    function getdata(){
+     data.recipes.forEach((recipe)=>{
+
+        if(total!=10){
+ var ntr= document.createElement("tr");
+
+
+var ntd=document.createElement("td");
+var ntd1=document.createElement("td");
+var ntd2=document.createElement("td");
+var ntd3=document.createElement("td");
+
+ntd.innerText=recipe.name;
+ntd1.innerText=recipe.id;
+ntd2.innerText=recipe.rating;
+ntr.appendChild(ntd);
+ntr.appendChild(ntd1);
+ntr.appendChild(ntd2);
+ntd3.innerText=recipe.prepTimeMinutes;
+ntr.appendChild(ntd3);
+document.getElementById("table").appendChild(ntr);
+count();
+        
+        }else{
+            return;
+        }
+    })
+}
+getdata();
+})
+        })
+        
+    var  btnnext=document.getElementById("next");
+    btnnext.addEventListner("click",()=>{
+        total=0;
+        getdata();
+    })
+    var btnpre=document.getElementById("prev");
+    btnpre.addEventListner("click",function(){
+
+    })
+
+        function count(){
+
+            total+=1;
+            
+
+        }
+
+
+        </script>
+
+</body>
+</html>

@@ -62,12 +62,21 @@ function gentable(products){
        var newtr=document.createElement("tr");
     var datatitle=document.createElement("td");
     datatitle.innerHTML=product.title;
-        
+    
+        if(product.category=="recipies"){
+
+            var rece=document.createElement("td");
+            rece.innerHTML=product;
+        }
+        else{
+return;
+        }
        var imgTd=document.createElement("td");
         var img=document.createElement("img");
-        img.src=product.thumbnail;
+        img.src=rece.thumbnail;
        imgTd.appendChild(img);
-
+       
+        
      var btnTd=document.createElement("td");
         var nbtn=document.createElement("button");
      nbtn.innerText="Show ";
